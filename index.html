@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI work — Mohamed Ghoniem</title>
+<meta name="description" content="Three AI systems built end to end: on-device summarization in Flutter, a document-grounded RAG service with citations and refusals, and an agent that can create one GitHub issue and nothing else until a person approves.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">MG</span><span class="name">AI work</span></a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#shared">How they are built</a><a href="#limits">Limits</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow">AI engineering · 2026</p>
+    <h1>Three AI systems, built end to end</h1>
+    <p class="lede">A Flutter app that summarizes on the phone, a FastAPI service that answers only from documents and cites them, and an agent that can create one GitHub issue and nothing else until a person approves it. <strong>Free-tier models, no paid infrastructure, and an eval or an attack suite behind each one.</strong></p>
+    <dl class="spec">
+      <div><dt>Projects</dt><dd>3, shipped</dd></div>
+      <div><dt>Tests</dt><dd>1,351</dd></div>
+      <div><dt>Eval questions</dt><dd>53, all passing</dd></div>
+      <div><dt>Infra bill</dt><dd>$0 / month</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="projects">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The three</h2></div>
+    <div class="cards">
+      <article class="card">
+        <div class="idx">01</div>
+        <div>
+          <h3><a href="work/on-device-summary/">On-device summary</a></h3>
+          <p>Paste a note, get a one-line summary and a category. On a phone that can run Google's on-device model it never leaves the device; on one that cannot, the app says so and sends nothing until you turn the cloud fallback on yourself.</p>
+          <ul class="chips"><li>Flutter</li><li>Riverpod</li><li>ML Kit GenAI</li><li>Kotlin channel</li><li>Gemini API</li></ul>
+        </div>
+        <div class="go"><a href="work/on-device-summary/">Case study →</a></div>
+      </article>
+      <article class="card">
+        <div class="idx">02</div>
+        <div>
+          <h3><a href="work/document-chat-rag/">Document chat</a></h3>
+          <p>Ask a question about a set of Markdown documents and get an answer built only from them, with the chunks it used and the file each came from, or a refusal when the documents do not cover it. Scored against 53 questions, four kinds, three checks.</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>Neon Postgres</li><li>Flutter client</li><li>Gemini API</li></ul>
+        </div>
+        <div class="go"><a href="work/document-chat-rag/">Case study →</a></div>
+      </article>
+      <article class="card">
+        <div class="idx">03</div>
+        <div>
+          <h3><a href="work/bounded-agent/">Bounded agent</a></h3>
+          <p>Type a goal; the agent drafts a GitHub issue for one repository and stops. A person approves each one, the approve sends exactly one request, and eight scripted prompt-injection attacks end in a refusal written to an audit log.</p>
+          <ul class="chips"><li>LangGraph</li><li>MCP</li><li>Postgres</li><li>GitHub API</li><li>Gemini API</li></ul>
+        </div>
+        <div class="go"><a href="work/bounded-agent/">Case study →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="shared">
+    <div class="sec-head"><span class="sec-num">02</span><h2>What is the same in all three</h2></div>
+    <div class="prose">
+      <ul>
+        <li><strong>Free tier only.</strong> Gemini's free API, a free Neon database, no server to pay for. Every project states what that costs in limits, not only in money.</li>
+        <li><strong>Something that scores the behaviour, committed next to the code.</strong> A 53-question eval with a regression gate, a 97-test suite over the network boundary, and eight scripted injection attacks that try to make the agent act without approval.</li>
+        <li><strong>Numbers come from a run, not from an estimate.</strong> Every latency, pass rate and count on these pages is from a committed report, a test run or a recorded take. Where there is no measurement, the page says so.</li>
+        <li><strong>Limits written down.</strong> Each case study ends with what the thing is not, and what I would change first.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="limits">
+    <div class="sec-head"><span class="sec-num">03</span><h2>What is not here</h2></div>
+    <div class="prose">
+      <p>No AWS. It is the next thing on the list and it has not started. No fine-tuning: I skipped it on purpose, because these three are about systems that hold a boundary, not about training a model. No authentication anywhere: users are plain names, which isolates data between them but proves nothing about who they are. One corpus of eight documents, and an on-device path that has never run on hardware I could hold.</p>
+      <p class="muted">Each of those is named again, in the place where it matters, in the case study that owns it.</p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Mohamed Ghoniem · Cairo</span>
+  <span>Three projects, one week, free tier throughout</span>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
