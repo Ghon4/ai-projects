@@ -94,6 +94,18 @@ img,video{max-width:100%}
 @media (min-width:900px){.nav-links-wrap{display:flex}.menu-toggle,.mobile-menu,.menu-open .mobile-menu{display:none}}
 @media (max-width:640px){.brand-sub{display:none}}
 
+/* hero */
+.hero{padding:clamp(48px,8vw,96px) clamp(18px,4vw,40px) clamp(20px,3vw,32px);max-width:var(--max);margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.6vw,3.9rem);line-height:1.03;letter-spacing:-.025em;margin:0 0 22px;max-width:16ch}
+.hero .lede{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:62ch;margin:0}
+.hero .lede strong{color:var(--text);font-weight:600}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:clamp(36px,6vw,56px) 0 0;border-radius:2px}
+.spec div{background:var(--bg-2);padding:16px 18px}
+.spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.spec dd{margin:0;font-family:var(--mono);font-size:14px;color:var(--text)}
+@media(max-width:760px){.spec{grid-template-columns:repeat(2,1fr)}}
+
 /* sections */
 section{padding:clamp(40px,7vw,72px) 0}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
