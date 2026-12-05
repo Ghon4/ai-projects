@@ -40,7 +40,7 @@ img,video{max-width:100%}
 @media(max-width:560px){.top nav{gap:14px;font-size:11.5px}.brand span.name{display:none}}
 
 /* hero */
-.hero{padding:clamp(48px,8vw,96px) 0 clamp(20px,3vw,32px)}
+.hero{padding:clamp(48px,8vw,96px) clamp(18px,4vw,40px) clamp(20px,3vw,32px)}
 .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5.6vw,3.9rem);line-height:1.03;letter-spacing:-.025em;margin:0 0 22px;max-width:16ch}
 .hero .lede{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:62ch;margin:0}
@@ -87,7 +87,7 @@ p{margin:0 0 15px}
 .note p:last-child{margin:0}
 
 /* case hero */
-.case-hero{padding:clamp(40px,7vw,80px) 0 0}
+.case-hero{padding:clamp(40px,7vw,80px) clamp(18px,4vw,40px) 0}
 .crumb{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim);margin:0 0 22px}
 .crumb a{color:var(--dim)}
 .crumb a:hover{color:var(--accent);text-decoration:none}
@@ -100,7 +100,7 @@ p{margin:0 0 15px}
 @media(max-width:640px){.case-metrics li{border-right:0;padding:8px 0;margin:0;width:100%}}
 
 /* case body */
-.case-body{padding:clamp(36px,6vw,64px) 0 0}
+.case-body{padding:clamp(36px,6vw,64px) clamp(18px,4vw,40px) 0}
 .case-body .block{max-width:var(--prose);margin:0 0 clamp(36px,5vw,56px);padding:0}
 .case-body .block.wide{max-width:none}
 .case-body section.block{padding:0}
