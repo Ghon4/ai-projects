@@ -46,11 +46,58 @@
   </section>
 
   <div class="case-body wrap">
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document chat — AI work</title>
+<meta name="description" content="A FastAPI and pgvector service that answers only from a set of documents, cites the chunks it used, and refuses when they do not cover the question. Case study: design, eval, cost, latency.">
+<link rel="canonical" href="https://ghon4.github.io/ai-projects/work/document-chat-rag/">
+<meta name="theme-color" content="#07130d" id="theme-color">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var r=document.documentElement;r.classList.add("js");r.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">MG</span><span>Mohamed Ghoniem</span><span class="brand-sub">AI work</span></a>
+    <div class="nav-links-wrap">
+      <ul class="nav-links"><li><a href="../../">Index</a></li><li><a href="../../#projects">All three</a></li><li><a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Repo</a></li><li><a href="https://ghon4.github.io/">Portfolio</a></li></ul>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu"><a href="../../">Index</a><a href="../../#projects">All three</a><a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Repo</a><a href="https://ghon4.github.io/">Portfolio</a></div>
+</div></header>
+<main id="main">
+<article>
+  <section class="case-hero wrap">
+    <p class="crumb"><a href="../../">AI work</a><span class="sep">/</span><span>Document chat</span></p>
+    <h1>Document chat</h1>
+    <p class="case-role">FastAPI, pgvector on Neon, a Gemini free tier, and an answer that names the chunk it came from or refuses to answer at all.</p>
+    <ul class="case-metrics"><li>53 of 53 eval questions</li><li>100% citation and refusal</li><li>4.1 s mean answer</li></ul>
+    <p class="muted" style="margin-top:18px;font-family:var(--mono);font-size:12.5px">Running live: <a href="https://document-chat-rag-vnid.onrender.com/docs" rel="noopener">document-chat-rag-vnid.onrender.com</a> · Docker on Render, Neon pgvector, 295 chunks from 8 documents</p>
+  </section>
+
+  <div class="case-body wrap">
     <section class="block reveal">
       <div class="sec-head"><span class="sec-num">01</span><h2>A question in, a cited answer or a refusal out</h2></div>
       <p>Ask about a set of Markdown documents and get an answer built only from them, with the chunks it used and the file each came from. Ask something the documents do not cover and it says so, without calling the model at all.</p>
       <ul class="chips" style="margin-top:18px"><li>Python 3.12</li><li>FastAPI</li><li>pgvector</li><li>Neon Postgres</li><li>Gemini API</li><li>Flutter client</li><li>pytest</li></ul>
-      <p class="muted" style="margin-top:16px;font-family:var(--mono);font-size:12.5px">8 documents, 53 eval questions · 1,099 backend tests, 155 client tests · <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Ghon4/document-chat-rag</a></p>
+      <p class="muted" style="margin-top:16px;font-family:var(--mono);font-size:12.5px">8 documents, 53 eval questions · 1,138 backend tests, 181 client tests · <a href="https://github.com/Ghon4/document-chat-rag" rel="noopener">Ghon4/document-chat-rag</a></p>
     </section>
 
     <section class="block reveal">
@@ -119,7 +166,7 @@
       <p>The fix was in the prompt, not the retrieval: facts may be combined across excerpts, with the file name of each, and the refusal still applies unless the excerpts together cover every part. Three full runs after the change scored 52, 53 and 53. The same run also tested a wider net, five chunks per part under the same cap of eight, which brought the missing chunk in but pushed out the chunk with the model class, and passed 1 of 6. That change was reverted.</p>
       <p class="pull">One question still sits on the model's threshold and refuses about one run in four. It is named in the report, and <code>eval --check</code> will call it out the day it fails after passing.</p>
       <h3>The gate, and why it is not in CI</h3>
-      <p><code>eval --check</code> runs the same 53 questions and exits 1 if a question that passed in the committed results now fails. It writes nothing, so a bad run cannot become the new baseline. It is a local command on purpose: every run spends real quota and reads the real database, and the free tier limits both. CI runs the 1,099 backend tests and the 155 client tests instead, on fakes and with no network.</p>
+      <p><code>eval --check</code> runs the same 53 questions and exits 1 if a question that passed in the committed results now fails. It writes nothing, so a bad run cannot become the new baseline. It is a local command on purpose: every run spends real quota and reads the real database, and the free tier limits both. CI runs the 1,138 backend tests on fakes and with no network; the 181 client tests run with <code>flutter test</code>, which is not in CI.</p>
     </section>
 
     <section class="block reveal">
@@ -182,4 +229,4 @@
 </footer>
 <script src="../../assets/site.js?v=3" defer></script>
 </body>
-</html>
+  </html>
