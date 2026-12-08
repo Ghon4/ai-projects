@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>(function(){var r=document.documentElement;r.classList.add("js");r.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";r.setAttribute("data-theme",t);}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,16 +38,40 @@
   <div class="mobile-menu" id="mobile-menu"><a href="#projects">Projects</a><a href="#shared">How they are built</a><a href="#limits">Limits</a><a href="https://ghon4.github.io/">Portfolio</a></div>
 </div></header>
 <main id="main">
+<section class="strip" aria-label="The four projects">
+  <div class="strip-track">
+    <a class="strip-card" href="#projects"><img src="work/on-device-summary/1-on-device-summary.png" alt="On-device summary" loading="lazy"><span>On-device summary</span></a>
+    <a class="strip-card" href="#projects"><img src="work/document-chat-rag/2-document-chat.png" alt="Document chat" loading="lazy"><span>Document chat</span></a>
+    <a class="strip-card" href="#projects"><img src="work/bounded-agent/3-bounded-agent.png" alt="Bounded agent" loading="lazy"><span>Bounded agent</span></a>
+    <a class="strip-card" href="#projects"><img src="work/booking-operator/3-booking-operator-flow.jpg" alt="Booking operator" loading="lazy"><span>Booking operator</span></a>
+    <span aria-hidden="true" class="strip-set">
+      <a class="strip-card" href="#projects"><img src="work/on-device-summary/1-on-device-summary.png" alt="" loading="lazy"><span>On-device summary</span></a>
+      <a class="strip-card" href="#projects"><img src="work/document-chat-rag/2-document-chat.png" alt="" loading="lazy"><span>Document chat</span></a>
+      <a class="strip-card" href="#projects"><img src="work/bounded-agent/3-bounded-agent.png" alt="" loading="lazy"><span>Bounded agent</span></a>
+      <a class="strip-card" href="#projects"><img src="work/booking-operator/3-booking-operator-flow.jpg" alt="" loading="lazy"><span>Booking operator</span></a>
+    </span>
+  </div>
+</section>
   <section class="hero wrap">
     <p class="eyebrow reveal">AI engineering · 2026</p>
     <h1 class="reveal">Four AI systems, built end to end</h1>
     <p class="lede reveal">A Flutter app that summarizes on the phone, a FastAPI service that answers only from documents and cites them, an agent that can create one GitHub issue and nothing else until a person approves it, and an Arabic-first booking bot that asks the business owner before it books anything. <strong>Free-tier models, no paid infrastructure, and an eval or an attack suite behind each one.</strong></p>
-    <dl class="spec reveal">
-      <div><dt>Projects</dt><dd><span data-count="4">4</span>, shipped</dd></div>
-      <div><dt>Tests</dt><dd><span data-count="1386">1,386</span></dd></div>
-      <div><dt>Eval questions</dt><dd><span data-count="53">53</span>, all passing</dd></div>
-      <div><dt>Infra bill</dt><dd>$0 / month</dd></div>
-    </dl>
+  </section>
+
+
+  <section class="shrink" id="shrink" aria-label="What is behind the four">
+    <div class="shrink-stage">
+      <ul class="facts">
+        <li class="fact fact--1"><span class="fact-n" data-count="4">4</span><span class="fact-l">projects, shipped</span></li>
+        <li class="fact fact--2"><span class="fact-n" data-count="1386">1,386</span><span class="fact-l">tests written</span></li>
+        <li class="fact fact--3"><span class="fact-n" data-count="53">53</span><span class="fact-l">eval questions, all passing</span></li>
+        <li class="fact fact--4"><span class="fact-n">$0</span><span class="fact-l">infra bill, every month</span></li>
+      </ul>
+      <figure class="panel">
+        <img src="work/bounded-agent/3-bounded-agent.png" alt="The bounded agent page: a drafted issue, marked proposal only, nothing created, waiting for a person to approve it." loading="lazy">
+        <figcaption>Built end to end, scored, and honest about the limits.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="wrap" id="projects">
@@ -133,6 +157,6 @@
   </div>
 </footer>
 <script src="assets/site.js?v=3" defer></script>
-<script src="assets/motion.js?v=1" defer></script>
+<script src="assets/motion.js?v=2" defer></script>
 </body>
 </html>
