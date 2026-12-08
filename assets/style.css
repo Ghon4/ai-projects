@@ -200,3 +200,15 @@ figure.phone video{display:block;width:100%;height:auto;border:1px solid var(--b
 .js .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* project card shots */
+.card{grid-template-columns:64px 1fr 190px}
+.stack{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted);margin:0 0 14px}
+.shot{margin:18px 0 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--border);background:var(--bg-2)}
+.shot--phone{max-width:232px}
+.shot--wide{max-width:620px}
+.shot--pending{max-width:232px;border:1px solid var(--border);background:var(--bg-2);padding:18px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.shot--pending p{margin:0;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+.shot--pending .shot-handle{color:var(--text)}
+@media(max-width:700px){.card{grid-template-columns:1fr}.shot--wide{max-width:100%}}
