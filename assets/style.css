@@ -276,8 +276,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @keyframes strip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* the big preview that settles into a small frame, numbers arriving around it */
-.shrink{position:relative;height:200vh}
-.shrink-stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;--p:0}
+.shrink{position:relative;height:200vh;padding:0}
+.shrink-stage{position:sticky;top:0;height:100vh;box-sizing:border-box;padding-top:72px;display:grid;place-items:center;--p:0}
 .panel{margin:0;position:relative;width:min(820px,92vw);max-width:none;overflow:hidden;
   display:flex;flex-direction:column;
   border:1px solid var(--border-strong);background:var(--bg-2);
