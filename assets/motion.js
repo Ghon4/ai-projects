@@ -15,6 +15,27 @@
     window.addEventListener('resize', paint);
   }
 
+  // The big preview settles into a small frame while the numbers arrive around it
+  var shrink = document.querySelector('.shrink');
+  var stage = shrink && shrink.querySelector('.shrink-stage');
+  if (shrink && stage && !reduce) {
+    var queued = false;
+    var paintShrink = function () {
+      queued = false;
+      var box = shrink.getBoundingClientRect();
+      var span = shrink.offsetHeight - window.innerHeight;
+      var p = span > 0 ? -box.top / span : 1;
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      stage.style.setProperty('--p', p.toFixed(3));
+    };
+    var onScroll = function () {
+      if (!queued) { queued = true; requestAnimationFrame(paintShrink); }
+    };
+    paintShrink();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  }
+
   // Numbers in the spec strip count up once, when they come into view
   var nums = [].slice.call(document.querySelectorAll('[data-count]'));
   if (!nums.length) return;
