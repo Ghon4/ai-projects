@@ -235,11 +235,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
   transform:scaleX(0);transform-origin:0 50%;opacity:.85;
   background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 
-@media(max-width:700px){
-  .shot--pair{flex-direction:column;gap:14px}
-  .shot--pair img{width:100%}
-}
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal,.js .cards .card.reveal{opacity:1;transform:none;transition:none}
@@ -261,3 +256,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .shot--pair{display:flex;gap:14px;max-width:620px}
 .shot--pair img{width:calc(50% - 7px);height:auto}
 @media(max-width:700px){.card{grid-template-columns:1fr}.shot--wide,.shot--pair{max-width:100%}}
+
+@media(max-width:700px){
+  .shot--pair{flex-direction:column;gap:14px}
+  .shot--pair img{width:100%}
+}
